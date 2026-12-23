@@ -91,7 +91,7 @@ def test_hub_listing_stamps_the_folder_name_on_its_rows(tmp_path, label):
 def test_compat_listing_stamps_the_folder_name_on_its_rows(tmp_path, label):
     empty = tmp_path / "_empty"
     empty.mkdir()
-    sources = models_route._CompatLocalInventorySources(empty, empty, empty, (), ())
+    sources = local_inventory._LocalInventorySources(empty, empty, empty, (), (), (), ())
     models = models_route.collect_local_models(
         empty, custom_folders = _folders(tmp_path, label), sources = sources
     )

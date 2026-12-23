@@ -14,5 +14,8 @@ test("alias suggestions offer enabled connections' checked models by their picke
     section,
     /\(provider\.models \?\? \[\]\)\.map\(\(model\) => \(\{\s*id: buildExternalModelId\(provider\.id, model\),\s*label: `\$\{provider\.display_name\} · \$\{model\}`,/,
   );
-  assert.match(section, /<option key=\{id\} value=\{id\} label=\{label\} \/>/);
+  assert.match(section, /\{item\.label \?\? item\.id\}/);
+  // The field holds the opaque id, so typing the connection's name has to match the label.
+  assert.match(section, /filter=\{suggestionMatches\}/);
+  assert.match(section, /item\.label\?\.toLowerCase\(\)\.includes\(needle\)/);
 });

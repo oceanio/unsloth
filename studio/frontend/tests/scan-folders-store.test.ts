@@ -4,7 +4,7 @@
 import assert from "node:assert/strict";
 import { register } from "node:module";
 import test, { after } from "node:test";
-import { installLocalStorageFake } from "./helpers/kit.ts";
+import { installLocalStorageFake, readSrc } from "./helpers/kit.ts";
 
 register("./helpers/download-lifecycle-resolver.mjs", import.meta.url);
 installLocalStorageFake();
@@ -118,4 +118,18 @@ test("re-adding a folder under a new name is a change, not a duplicate", async (
   assert.equal(renamed.folder.label, "LM");
   const again = await store.addScanFolderToStore("/models/a");
   assert.equal(again.alreadyAdded, true);
+});
+
+test("undoing a folder removal restores its name wherever it can be removed", () => {
+  for (const file of [
+    "features/hub/catalog/on-device-folders-dialog.tsx",
+    "features/model-picker/components/model-selector/pickers.tsx",
+    "components/assistant-ui/composer-model-picker/custom-folders.tsx",
+  ]) {
+    assert.match(
+      readSrc(file),
+      /addScanFolderToStore\(\s*folder\.path,\s*Boolean\(folder\.recursive\),\s*folder\.label \?\? undefined,\s*\)/,
+      file,
+    );
+  }
 });
